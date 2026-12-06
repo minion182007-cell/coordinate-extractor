@@ -1,0 +1,29 @@
+import re
+
+
+
+GPS_DECIMAL_PATTERN = re.compile(
+    r"""
+    (?P<lat>[+-]?(?:90(?:\.0+)?|[0-8]?\d(?:\.\d+)?))
+    \s*[,;]\s*
+    (?P<lon>[+-]?(?:180(?:\.0+)?|1[0-7]\d(?:\.\d+)?|[0-9]?\d(?:\.\d+)?))
+    """,
+    re.VERBOSE,
+)
+
+
+
+GPS_DMS_PATTERN = re.compile(
+    r"""
+    (?P<lat_deg>\d{1,2})°\s*
+    (?P<lat_min>[0-5]?\d)'\s*
+    (?P<lat_sec>[0-5]?\d(?:\.\d+)?)"\s*
+    (?P<lat_dir>[NS])
+    \s*[,;]?\s*
+    (?P<lon_deg>\d{1,3})°\s*
+    (?P<lon_min>[0-5]?\d)'\s*
+    (?P<lon_sec>[0-5]?\d(?:\.\d+)?)"\s*
+    (?P<lon_dir>[EW])
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)
