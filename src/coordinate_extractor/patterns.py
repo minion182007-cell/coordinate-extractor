@@ -68,3 +68,18 @@ GSK2011_RECTANGULAR_PATTERN = re.compile(
     """,
     re.VERBOSE | re.IGNORECASE,
 )
+
+MGRS_PATTERN = re.compile(
+    r"""
+    (?<![A-Z0-9])
+    (?P<zone>0?[1-9]|[1-5]\d|60)
+    (?P<band>[C-HJ-NP-X])
+    \s*
+    (?P<square>[A-HJ-NP-Z]{2})
+    \s*
+        (?P<easting>\d{1,5})
+    \s*
+    (?P<northing>\d{1,5})
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)

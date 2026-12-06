@@ -6,6 +6,7 @@ from .patterns import (
     GSK2011_GEOGRAPHIC_PATTERN,
     GSK2011_RECTANGULAR_PATTERN,
 )
+from .patterns import MGRS_PATTERN
 
 def extract_gps_decimal(text: str) -> list[tuple[float, float]]:
     result = []
@@ -126,3 +127,16 @@ def extract_gsk2011(text: str) -> dict:
         "geographic": extract_gsk2011_geographic(text),
         "rectangular": extract_gsk2011_rectangular(text),
     }
+def extract_mgrs(text: str) -> list[dict[str, str]]:
+    result = []
+
+    for match in MGRS_PATTERN.finditer(text):
+        result.append({
+            "zone": match.group("zone"),
+            "band": match.group("band").upper(),
+            "square": match.group("square").upper(),
+            "easting": match.group("easting"),
+            "northing": match.group("northing"),
+        })
+
+    return result
