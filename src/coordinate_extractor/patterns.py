@@ -27,3 +27,44 @@ GPS_DMS_PATTERN = re.compile(
     """,
     re.VERBOSE | re.IGNORECASE,
 )
+
+SK42_PATTERN = re.compile(
+    r"""
+    (?<!\w)
+    X\s*[:=]\s*(?P<x>[+-]?\d+(?:\.\d+)?)
+    \s*[,;]?\s*
+    Y\s*[:=]\s*(?P<y>[+-]?\d+(?:\.\d+)?)
+    (?!\s*[,;]?\s*Z\s*[:=])
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)
+
+
+GSK2011_GEOGRAPHIC_PATTERN = re.compile(
+    r"""
+    (?P<lat_deg>\d{1,2})°
+    \s*(?P<lat_min>\d{1,2})'
+    \s*(?P<lat_sec>\d{1,2}(?:\.\d+)?)"
+    \s*с\.?\s*ш\.?
+    \s*
+    (?P<lon_deg>\d{1,3})°
+    \s*(?P<lon_min>\d{1,2})'
+    \s*(?P<lon_sec>\d{1,2}(?:\.\d+)?)"
+    \s*в\.?\s*д\.?
+    (?:\s*(?P<height>[+-]?\d+(?:\.\d+)?)\s*м)?
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)
+
+
+GSK2011_RECTANGULAR_PATTERN = re.compile(
+    r"""
+    (?<!\w)
+    X\s*[:=]\s*(?P<x>[+-]?\d+(?:\.\d+)?)
+    \s*[,;]?\s*
+    Y\s*[:=]\s*(?P<y>[+-]?\d+(?:\.\d+)?)
+    \s*[,;]?\s*
+    Z\s*[:=]\s*(?P<z>[+-]?\d+(?:\.\d+)?)
+    """,
+    re.VERBOSE | re.IGNORECASE,
+)
